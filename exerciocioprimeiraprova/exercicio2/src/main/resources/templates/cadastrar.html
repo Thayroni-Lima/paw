@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Livro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 8px;
+        }
+
+        nav {
+            margin-bottom: 24px;
+        }
+
+        nav a {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 16px;
+            font-size: 14px;
+        }
+
+        nav a:hover { text-decoration: underline; }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover { background-color: #1e7e34; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a th:href="@{/livros/cadastrar}">📚 Cadastrar Livro</a>
+        <a th:href="@{/livros/listar}">📋 Listar Livros</a>
+    </nav>
+
+    <h1>Cadastrar Novo Livro</h1>
+
+    <form th:action="@{/livros/cadastrar}" th:object="${livro}" method="post">
+
+        <div class="form-group">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" th:field="*{titulo}" placeholder="Ex: Dom Casmurro" required />
+        </div>
+
+        <div class="form-group">
+            <label for="autor">Autor:</label>
+            <input type="text" id="autor" th:field="*{autor}" placeholder="Ex: Machado de Assis" required />
+        </div>
+
+        <div class="form-group">
+            <label for="anoPublicacao">Ano de Publicação:</label>
+            <input type="number" id="anoPublicacao" th:field="*{anoPublicacao}"
+                   placeholder="Ex: 1899" min="1000" max="2100" required />
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status:</label>
+            <select id="status" th:field="*{status}" required>
+                <option value="">-- Selecione --</option>
+                <option th:each="s : ${statusOpcoes}"
+                        th:value="${s}"
+                        th:text="${s == T(com.prova.exercicio2.model.Livro.StatusLivro).DISPONIVEL} ? 'DISPONÍVEL' : 'EMPRESTADO'">
+                </option>
+            </select>
+        </div>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+</body>
+</html>
